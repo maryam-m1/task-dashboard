@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Dynamic Task Dashboard</title>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <div>
+        <h1>Task Dashboard</h1>
+        <p class="subtitle">Full-Stack Async Data Microservice</p>
+      </div>
+      <div class="stats-badge" id="task-counter">0 Active Tasks</div>
+    </header>
+
+    <!-- Dashboard Main Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Create Task Section -->
+      <section class="card">
+        <h2>Add New Task</h2>
+        <form id="task-form">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" placeholder="e.g. Design API Endpoint" required />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <input type="text" id="description" placeholder="Brief details..." />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn">Create Task</button>
+        </form>
+      </section>
+
+      <!-- Task List Section -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Your Tasks</h2>
+          <button class="btn-sm" id="btn-refresh">Refresh</button>
+        </div>
+
+        <div id="loading-spinner" class="spinner-box hidden">Loading tasks...</div>
+        <ul id="tasks-container" class="task-list"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
